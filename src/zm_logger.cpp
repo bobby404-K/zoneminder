@@ -613,7 +613,7 @@ void Logger::logPrint(bool hex, const char *filepath, int line, int level, const
     for ( i = 0; i < len; i++ ) {
       const size_t max_len = sizeof(logString) - (logPtr - logString);
       int rc = snprintf(logPtr, max_len, " %02x", data[i]);
-      if (rc < 0 || static_cast<size_t>(rc) > max_len)
+      if (rc < 0 || static_cast<size_t>(rc) >= max_len)
         break;
       logPtr += rc;
     }
