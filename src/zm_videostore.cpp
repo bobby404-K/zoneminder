@@ -543,12 +543,14 @@ bool VideoStore::open() {
     }  // end if copying or transcoding
   }  // end if video_in_stream
 
-  max_stream_index = video_out_stream->index;
-  last_dts[video_out_stream->index] = AV_NOPTS_VALUE;
+  if (video_out_stream) {
+    max_stream_index = video_out_stream->index;
+    last_dts[video_out_stream->index] = AV_NOPTS_VALUE;
 
-  reorder_queues[video_out_stream->index] = {};
+    reorder_queues[video_out_stream->index] = {};
 
-  video_out_stream->time_base = video_in_stream ? video_in_stream->time_base : AV_TIME_BASE_Q;
+    video_out_stream->time_base = video_in_stream ? video_in_stream->time_base : AV_TIME_BASE_Q;
+  }
 
   if (audio_in_stream) {
     Debug(2, "Have audio_in_stream %p", audio_in_stream);
