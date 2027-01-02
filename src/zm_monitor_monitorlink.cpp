@@ -232,6 +232,9 @@ bool Monitor::MonitorLink::inAlarm() {
 }
 
 int Monitor::MonitorLink::score() {
+  if (!connected || !shared_data) {
+    return 0;
+  }
   if (shared_data->state == ALARM) {
     if (zone_id) {
       if (zone_index >= 0 && zone_scores) {
