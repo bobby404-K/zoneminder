@@ -25,7 +25,8 @@ define('STREAM_ERR_TIMEOUT', 'timeout');
 define('STREAM_ERR_TRANSIENT', 'transient');
 define('STREAM_ERR_INVALID', 'invalid');
 
-if ( empty($_REQUEST['connkey']) or empty($_REQUEST['command']) ) {
+if ( empty($_REQUEST['connkey']) or !is_scalar($_REQUEST['connkey']) or
+     empty($_REQUEST['command']) or !is_scalar($_REQUEST['command']) ) {
   ajaxError('No connkey or no command in stream ajax', HTTP_STATUS_OK, STREAM_ERR_INVALID);
 }
 
