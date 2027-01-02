@@ -18,7 +18,8 @@ if (!isset($_REQUEST['task'])) {
 } else if ($_REQUEST['task'] == 'create' ) {
   global $user;
   if (!$user or (!canEdit('System') and !ZM_LOG_INJECT)) {
-    $message = 'Insufficient permissions to create log entries for user '.validHtmlStr($user->Username());
+    $username = $user ? validHtmlStr($user->Username()) : 'anonymous';
+    $message = 'Insufficient permissions to create log entries for user '.$username;
   } else {
     createRequest();
   }
