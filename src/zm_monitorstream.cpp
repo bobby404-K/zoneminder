@@ -1171,7 +1171,7 @@ void MonitorStream::SingleImage(int scale) {
 void MonitorStream::SingleImageRaw(int scale) {
   Image scaled_image;
   std::shared_ptr<ZMPacket> snap = monitor->getSnapshot();
-  if (!snap) {
+  if (!snap || !snap->image) {
     sendTextFrame("No image available.");
     return;
   }
@@ -1200,7 +1200,7 @@ void MonitorStream::SingleImageZip(int scale) {
   Image scaled_image;
 
   std::shared_ptr<ZMPacket> snap = monitor->getSnapshot();
-  if (!snap) {
+  if (!snap || !snap->image) {
     sendTextFrame("No image available.");
     return;
   }
