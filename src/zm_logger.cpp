@@ -329,7 +329,7 @@ bool Logger::boolEnv(const std::string &name, bool defaultValue) {
   return envPtr ? atoi(envPtr) : defaultValue;
 }
 
-int Logger::intEnv(const std::string &name, bool defaultValue) {
+int Logger::intEnv(const std::string &name, int defaultValue) {
   const char *envPtr = getenv(name.c_str());
   return envPtr ? atoi(envPtr) : defaultValue;
 }

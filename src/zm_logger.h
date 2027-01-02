@@ -168,7 +168,7 @@ class Logger {
   }
 
   bool boolEnv(const std::string &name, bool defaultValue = false);
-  int intEnv(const std::string &name, bool defaultValue = 0);
+  int intEnv(const std::string &name, int defaultValue = 0);
   std::string strEnv(
     const std::string &name,
     const std::string &defaultValue = "");
