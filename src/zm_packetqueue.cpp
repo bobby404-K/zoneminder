@@ -414,6 +414,7 @@ bool PacketQueue::clearPackets(const std::shared_ptr<ZMPacket> &add_packet) {
       zm_packet = *pktQueue.begin();
       if (!zm_packet) {
         Error("NULL zm_packet in queue");
+        pktQueue.pop_front();
         continue;
       }
 
